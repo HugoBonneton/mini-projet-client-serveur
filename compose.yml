@@ -1,0 +1,16 @@
+services:
+  server:
+    build: .
+    container_name: mini_server
+    ports:
+      - "5000:5000"
+    command: python server.py
+
+  client:
+    build: .
+    container_name: mini_client
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+    command: python client.py
